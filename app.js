@@ -798,6 +798,320 @@ int main() {
         ]
       },
       {
+        title: "Օպերատորներ",
+        type: "steps",
+        steps: [
+          {
+            title: "Օպերատորներ",
+            html: `
+              <p class="step-text">Նախորդ դասերում ծանոթացանք փոփոխականներին և արժեքներին։ Այժմ կսովորենք կատարել գործողություններ՝ գումարում, հանում և այլն՝ այդ արժեքների ու փոփոխականների վրա։</p>
+              <p class="step-text">Այդ գործողությունների համար օգտագործում ենք <strong>օպերատորներ</strong>։ Օրինակ՝ <code>+</code>-ը գումարման օպերատոր է։</p>
+              <p class="step-text">Այս դասում կենտրոնանալու ենք երկու հիմնական տեսակի վրա՝</p>
+              <ul class="step-list">
+                <li><strong>Թվաբանական օպերատորներ</strong> (Arithmetic operators)</li>
+                <li><strong>Վերագրման օպերատորներ</strong> (Assignment operators)</li>
+              </ul>
+              <p class="step-text">Սկսենք ամենատարածված վերագրման օպերատորից՝ <code>=</code>։</p>
+            `
+          },
+          {
+            title: "= օպերատորը",
+            html: `
+              <p class="step-text">Մենք արդեն բազմիցս օգտագործել ենք <code>=</code> վերագրման օպերատորը։ Օրինակ՝</p>
+              <div class="light-code-card"><pre>double salary = 956.45;</pre></div>
+              <p class="step-text"><code>=</code> օպերատորը աջ կողմի արժեքը վերագրում է ձախ կողմի փոփոխականին։ Այստեղ <code>salary</code>-ի արժեքը կլինի <code>956.45</code>։</p>
+              <p class="step-text">Հաջորդ քայլում կտեսնենք, թե ինչպես կարելի է մի փոփոխականի արժեքը վերագրել մյուսին։</p>
+            `
+          },
+          {
+            title: "Օրինակ․ Մի փոփոխականի արժեքի վերագրում մյուսին",
+            html: `
+              <div class="light-code-card">
+                <pre id="pre-op-assign">#include &lt;stdio.h&gt;
+
+int main() {
+    int num1 = 15, num2 = 100;
+
+    // assign the value of num2 to num1
+    num1 = num2;
+    printf("num1 is %d", num1);
+
+    return 0;
+}</pre>
+                <textarea id="editor-op-assign" class="inline-editor" style="display:none;">#include &lt;stdio.h&gt;
+
+int main() {
+    int num1 = 15, num2 = 100;
+
+    // assign the value of num2 to num1
+    num1 = num2;
+    printf("num1 is %d", num1);
+
+    return 0;
+}</textarea>
+                <div class="try-row">
+                  <button class="try-btn" type="button" data-inline-try="op-assign">Փորձիր ինքդ</button>
+                  <button class="try-btn run" type="button" data-inline-run="op-assign" style="display:none;">▶ Գործարկել</button>
+                </div>
+              </div>
+              <div class="output-box" id="output-op-assign">num1 is 100</div>
+              <p class="step-text"><code>num1 = num2;</code> հրամանը <code>num2</code>-ի արժեքը (<code>100</code>) վերագրում է <code>num1</code>-ին։ Այժմ անցնենք թվաբանական օպերատորներին։</p>
+            `
+          },
+          {
+            title: "Թվաբանական օպերատորներ",
+            html: `
+              <p class="step-text">Թվաբանական օպերատորները կատարում են գումարման, հանման, բազմապատկման, բաժանման և մնացորդի գործողություններ։</p>
+              <table class="summary-table">
+                <thead>
+                  <tr>
+                    <th>Օպերատոր</th>
+                    <th>Նշանակություն</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>+</code></td><td>գումարում</td></tr>
+                  <tr><td><code>-</code></td><td>հանում</td></tr>
+                  <tr><td><code>*</code></td><td>բազմապատկում</td></tr>
+                  <tr><td><code>/</code></td><td>բաժանում</td></tr>
+                  <tr><td><code>%</code></td><td>բաժանման մնացորդ (modulo)</td></tr>
+                  <tr><td><code>++</code></td><td>մեծացում 1-ով</td></tr>
+                  <tr><td><code>--</code></td><td>փոքրացում 1-ով</td></tr>
+                </tbody>
+              </table>
+            `
+          },
+          {
+            title: "Օրինակ․ Գումարում, հանում և բազմապատկում",
+            html: `
+              <div class="light-code-card">
+                <pre id="pre-op-arith">#include &lt;stdio.h&gt;
+
+int main() {
+    int a = 9, b = 4;
+    int sum, difference, product;
+
+    sum = a + b;
+    printf("a + b = %d\\n", sum);
+
+    difference = a - b;
+    printf("a - b = %d\\n", difference);
+
+    product = a * b;
+    printf("a * b = %d\\n", product);
+
+    return 0;
+}</pre>
+                <textarea id="editor-op-arith" class="inline-editor" style="display:none;">#include &lt;stdio.h&gt;
+
+int main() {
+    int a = 9, b = 4;
+    int sum, difference, product;
+
+    sum = a + b;
+    printf("a + b = %d\\n", sum);
+
+    difference = a - b;
+    printf("a - b = %d\\n", difference);
+
+    product = a * b;
+    printf("a * b = %d\\n", product);
+
+    return 0;
+}</textarea>
+                <div class="try-row">
+                  <button class="try-btn" type="button" data-inline-try="op-arith">Փորձիր ինքդ</button>
+                  <button class="try-btn run" type="button" data-inline-run="op-arith" style="display:none;">▶ Գործարկել</button>
+                </div>
+              </div>
+              <div class="output-box" id="output-op-arith">a + b = 13
+a - b = 5
+a * b = 36</div>
+              <p class="step-text">Նախ հաշվարկվում է աջ կողմի արտահայտությունը (օրինակ՝ <code>a + b</code>), ապա արդյունքը <code>=</code>-ով վերագրվում է ձախ փոփոխականին։</p>
+            `
+          },
+          {
+            title: "/ և % օպերատորները",
+            html: `
+              <p class="step-text">Եթե <code>a</code>-ն և <code>b</code>-ն ամբողջ թվեր են՝</p>
+              <ul class="step-list">
+                <li><code>a / b</code> — տալիս է ամբողջ քանորդը,</li>
+                <li><code>a % b</code> — տալիս է բաժանման մնացորդը։</li>
+              </ul>
+              <p class="step-text">Օրինակ՝ <code>13</code>-ը <code>4</code>-ի բաժանելիս քանորդը <code>3</code> է, մնացորդը՝ <code>1</code>։</p>
+              <div class="light-code-card">
+                <pre id="pre-op-divmod">#include &lt;stdio.h&gt;
+
+int main() {
+    int a = 13, b = 4;
+    int quotient, remainder;
+
+    quotient = a / b;
+    remainder = a % b;
+
+    printf("quotient = %d\\n", quotient); // 3
+    printf("remainder = %d", remainder); // 1
+
+    return 0;
+}</pre>
+                <textarea id="editor-op-divmod" class="inline-editor" style="display:none;">#include &lt;stdio.h&gt;
+
+int main() {
+    int a = 13, b = 4;
+    int quotient, remainder;
+
+    quotient = a / b;
+    remainder = a % b;
+
+    printf("quotient = %d\\n", quotient); // 3
+    printf("remainder = %d", remainder); // 1
+
+    return 0;
+}</textarea>
+                <div class="try-row">
+                  <button class="try-btn" type="button" data-inline-try="op-divmod">Փորձիր ինքդ</button>
+                  <button class="try-btn run" type="button" data-inline-run="op-divmod" style="display:none;">▶ Գործարկել</button>
+                </div>
+              </div>
+              <div class="output-box" id="output-op-divmod">quotient = 3
+remainder = 1</div>
+              <p class="step-text"><strong>Նշում․</strong> <code>%</code> օպերատորը կարելի է կիրառել միայն ամբողջ թվերի վրա։</p>
+            `
+          },
+          {
+            title: "Կոտորակային թվերի բաժանում",
+            html: `
+              <p class="step-text">Երբ <code>/</code> օպերատորը կիրառվում է լողացող ստորակետով (<code>double</code>/<code>float</code>) թվերի վրա, արդյունքը նույնպես կոտորակային թիվ է։</p>
+              <div class="light-code-card">
+                <pre id="pre-op-floatdiv">#include &lt;stdio.h&gt;
+
+int main() {
+    int a = 13, b = 4, integer_result;
+    double c = 13.0, d = 4.0, double_result;
+
+    integer_result = a / b;
+    double_result = c / d;
+
+    printf("integer result = %d\\n", integer_result);
+    printf("double result = %lf", double_result);
+
+    return 0;
+}</pre>
+                <textarea id="editor-op-floatdiv" class="inline-editor" style="display:none;">#include &lt;stdio.h&gt;
+
+int main() {
+    int a = 13, b = 4, integer_result;
+    double c = 13.0, d = 4.0, double_result;
+
+    integer_result = a / b;
+    double_result = c / d;
+
+    printf("integer result = %d\\n", integer_result);
+    printf("double result = %lf", double_result);
+
+    return 0;
+}</textarea>
+                <div class="try-row">
+                  <button class="try-btn" type="button" data-inline-try="op-floatdiv">Փորձիր ինքդ</button>
+                  <button class="try-btn run" type="button" data-inline-run="op-floatdiv" style="display:none;">▶ Գործարկել</button>
+                </div>
+              </div>
+              <div class="output-box" id="output-op-floatdiv">integer result = 3
+double result = 3.250000</div>
+            `
+          },
+          {
+            title: "Այլ վերագրման օպերատորներ",
+            html: `
+              <p class="step-text">Բացի <code>=</code>-ից, C-ում կան նաև բարդ վերագրման օպերատորներ՝</p>
+              <table class="summary-table">
+                <thead>
+                  <tr>
+                    <th>Օպերատոր</th>
+                    <th>Օրինակ</th>
+                    <th>Համարժեք է</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>+=</code></td><td><code>a += b;</code></td><td><code>a = a + b;</code></td></tr>
+                  <tr><td><code>-=</code></td><td><code>a -= b;</code></td><td><code>a = a - b;</code></td></tr>
+                  <tr><td><code>*=</code></td><td><code>a *= b;</code></td><td><code>a = a * b;</code></td></tr>
+                  <tr><td><code>/=</code></td><td><code>a /= b;</code></td><td><code>a = a / b;</code></td></tr>
+                  <tr><td><code>%=</code></td><td><code>a %= b;</code></td><td><code>a = a % b;</code></td></tr>
+                </tbody>
+              </table>
+              <div class="light-code-card">
+                <pre id="pre-op-compound">#include &lt;stdio.h&gt;
+
+int main() {
+    int a = 13, b = 4;
+
+    a += b; // a = a + b;
+    printf("a = %d\\n", a); // a = 17
+
+    a -= 10; // a = a - 10
+    printf("a = %d", a); // a = 7
+
+    return 0;
+}</pre>
+                <textarea id="editor-op-compound" class="inline-editor" style="display:none;">#include &lt;stdio.h&gt;
+
+int main() {
+    int a = 13, b = 4;
+
+    a += b; // a = a + b;
+    printf("a = %d\\n", a); // a = 17
+
+    a -= 10; // a = a - 10
+    printf("a = %d", a); // a = 7
+
+    return 0;
+}</textarea>
+                <div class="try-row">
+                  <button class="try-btn" type="button" data-inline-try="op-compound">Փորձիր ինքդ</button>
+                  <button class="try-btn run" type="button" data-inline-run="op-compound" style="display:none;">▶ Գործարկել</button>
+                </div>
+              </div>
+              <div class="output-box" id="output-op-compound">a = 17
+a = 7</div>
+            `
+          },
+          {
+            title: "Օպերատորների կատարման հերթականությունը",
+            html: `
+              <p class="step-text">Արտահայտություններում օպերատորները կատարվում են ըստ առաջնահերթության։ Օրինակ՝</p>
+              <div class="light-code-card">
+                <pre id="pre-op-prec">#include &lt;stdio.h&gt;
+
+int main() {
+    int a;
+    a = 10 - 4 * 2;
+
+    printf("%d", a); // Output: 2
+    return 0;
+}</pre>
+                <textarea id="editor-op-prec" class="inline-editor" style="display:none;">#include &lt;stdio.h&gt;
+
+int main() {
+    int a;
+    a = 10 - 4 * 2;
+
+    printf("%d", a); // Output: 2
+    return 0;
+}</textarea>
+                <div class="try-row">
+                  <button class="try-btn" type="button" data-inline-try="op-prec">Փորձիր ինքդ</button>
+                  <button class="try-btn run" type="button" data-inline-run="op-prec" style="display:none;">▶ Գործարկել</button>
+                </div>
+              </div>
+              <div class="output-box" id="output-op-prec">2</div>
+              <p class="step-text">Այստեղ նախ կատարվում է <code>4 * 2</code>-ը (<code>8</code>), հետո <code>10 - 8</code>-ը (<code>2</code>)։ Ավելի պարզ կարդալու համար գրում ենք՝ <code>a = 10 - (4 * 2);</code>։</p>
+              <p class="step-text"><code>()</code> փակագծերն ունեն ամենաբարձր առաջնահերթությունը։ Հաջորդ թեման՝ տիպերի փոխակերպումը։</p>
+            `
+          }
+        ]
+      },
+      {
         title: "Անցնել թեստը",
         type: "quiz",
         question: "Ո՞ր ֆունկցիայից է սկսվում C ծրագրի կատարումը։",
@@ -1011,6 +1325,51 @@ const practiceTasks = [
     expectedOutput: "Pass",
     hint: 'Օգտագործեք if (score >= 65 && score <= 100) printf("Pass");',
     starterCode: '#include <stdio.h>\n\nint main() {\n    int score = 83;\n    return 0;\n}'
+  },
+  {
+    id: "task-21",
+    level: "Հեշտ",
+    title: "Առաջադրանք 21․ Ամբողջ քանորդ և մնացորդ",
+    description: "a = 13, b = 4 դեպքում տպեք «quotient = 3, remainder = 1»։",
+    expectedOutput: "quotient = 3, remainder = 1",
+    hint: 'Օգտագործեք a / b և a % b օպերատորները։',
+    starterCode: '#include <stdio.h>\n\nint main() {\n    int a = 13, b = 4;\n    return 0;\n}'
+  },
+  {
+    id: "task-22",
+    level: "Հեշտ",
+    title: "Առաջադրանք 22․ Կոտորակային բաժանում",
+    description: "c = 13.0, d = 4.0 դեպքում տպեք «3.25» (%.2lf)։",
+    expectedOutput: "3.25",
+    hint: 'Օգտագործեք printf("%.2lf", c / d);',
+    starterCode: '#include <stdio.h>\n\nint main() {\n    double c = 13.0, d = 4.0;\n    return 0;\n}'
+  },
+  {
+    id: "task-23",
+    level: "Միջին",
+    title: "Առաջադրանք 23․ Բարդ վերագրում (+=, -=)",
+    description: "a = 13, b = 4 դեպքում կատարեք a += b; ապա a -= 10; և տպեք «a = 7»։",
+    expectedOutput: "a = 7",
+    hint: 'a += b; a -= 10; printf("a = %d", a);',
+    starterCode: '#include <stdio.h>\n\nint main() {\n    int a = 13, b = 4;\n    return 0;\n}'
+  },
+  {
+    id: "task-24",
+    level: "Միջին",
+    title: "Առաջադրանք 24․ Օպերատորների առաջնահերթություն",
+    description: "Հաշվեք a = 10 - 4 * 2; և տպեք «2»։",
+    expectedOutput: "2",
+    hint: 'Բազմապատկումը կատարվում է հանումից առաջ՝ 10 - (4 * 2) = 2։',
+    starterCode: '#include <stdio.h>\n\nint main() {\n    int a = 10 - 4 * 2;\n    return 0;\n}'
+  },
+  {
+    id: "task-25",
+    level: "Բարդ",
+    title: "Առաջադրանք 25․ *= և %=",
+    description: "a = 13 դեպքում կատարեք a *= 2; ապա a %= 5; և տպեք «a = 1»։",
+    expectedOutput: "a = 1",
+    hint: '13 * 2 = 26, 26 % 5 = 1։',
+    starterCode: '#include <stdio.h>\n\nint main() {\n    int a = 13;\n    return 0;\n}'
   }
 ];
 
@@ -1448,10 +1807,11 @@ function executeCBlock(lines, startIdx, endIdx, env, outputs) {
       const name = compMatch[1];
       const cur = Number(env.vars[name] ?? 0);
       const val = Number(evalArithmeticExpr(compMatch[3], env)) || 0;
+      const isInt = env.types[name] === "int" || env.types[name] === "long int";
       if (compMatch[2] === "+=") env.vars[name] = cur + val;
       if (compMatch[2] === "-=") env.vars[name] = cur - val;
       if (compMatch[2] === "*=") env.vars[name] = cur * val;
-      if (compMatch[2] === "/=") env.vars[name] = val !== 0 ? cur / val : 0;
+      if (compMatch[2] === "/=") env.vars[name] = val !== 0 ? (isInt ? Math.trunc(cur / val) : cur / val) : 0;
       if (compMatch[2] === "%=") env.vars[name] = val !== 0 ? Math.trunc(cur) % Math.trunc(val) : 0;
       if (compMatch[2] === "^=") env.vars[name] = Math.trunc(cur) ^ Math.trunc(val);
       if (compMatch[2] === "&=") env.vars[name] = Math.trunc(cur) & Math.trunc(val);
@@ -1463,7 +1823,9 @@ function executeCBlock(lines, startIdx, endIdx, env, outputs) {
     const assignMatch = raw.match(/^([a-zA-Z_]\w*)\s*=\s*([^;]+);$/);
     if (assignMatch) {
       const name = assignMatch[1];
-      env.vars[name] = Number(evalArithmeticExpr(assignMatch[2], env)) || 0;
+      const val = Number(evalArithmeticExpr(assignMatch[2], env)) || 0;
+      const isInt = env.types[name] === "int" || env.types[name] === "long int";
+      env.vars[name] = isInt ? Math.trunc(val) : val;
       i++;
       continue;
     }
