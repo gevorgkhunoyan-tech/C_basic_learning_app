@@ -237,19 +237,31 @@ int main() {
             html: `
               <div class="light-code-card">
                 <pre id="pre-ex-multiply">#include &lt;stdio.h&gt;
-
 int main() {
-    double number1 = 2.4, number2 = 1.12, product;
+    double number1, number2, product;
+    printf("Enter two numbers: ");
+
+    // take two inputs
+    scanf("%lf %lf", &amp;number1, &amp;number2);
+
     product = number1 * number2;
+
     printf("Product = %lf", product);
+
     return 0;
 }</pre>
                 <textarea id="editor-ex-multiply" class="inline-editor" style="display:none;">#include &lt;stdio.h&gt;
-
 int main() {
-    double number1 = 2.4, number2 = 1.12, product;
+    double number1, number2, product;
+    printf("Enter two numbers: ");
+
+    // take two inputs
+    scanf("%lf %lf", &amp;number1, &amp;number2);
+
     product = number1 * number2;
+
     printf("Product = %lf", product);
+
     return 0;
 }</textarea>
                 <div class="try-row">
@@ -257,32 +269,41 @@ int main() {
                   <button class="try-btn run" type="button" data-inline-run="ex-multiply" style="display:none;">▶ Գործարկել</button>
                 </div>
               </div>
-              <div class="output-box" id="output-ex-multiply">Product = 2.688000</div>
+              <div class="output-box" id="output-ex-multiply">Enter two numbers: 2.4
+1.12
+Product = 2.688000</div>
+              <p class="step-text">Այստեղ օգտատիրոջ կողմից մուտքագրված երկու թվերը համապատասխանաբար պահվում են <code>number1</code> և <code>number2</code> փոփոխականներում։</p>
+              <p class="step-text">Այնուհետև այդ թվերի արտադրյալը հաշվարկվում է և պահվում <code>product</code> փոփոխականում։ Վերջապես <code>product</code>-ը ցուցադրվում է էկրանին։</p>
             `
           },
           {
             title: "Տպել թիվը մինչև 2 տասնորդական նիշ",
             html: `
-              <p class="step-text"><code>%.2lf</code>-ը <code>double</code>-ի համար է, <code>%.2f</code>-ը՝ <code>float</code>-ի։</p>
+              <p class="step-text">Ինչպես գիտենք, <code>%lf</code>-ն օգտագործում ենք <code>double</code> տպելու համար, իսկ <code>%f</code>-ը՝ <code>float</code>։</p>
+              <p class="step-text">Եթե մեզ անհրաժեշտ է տպել լողացող ստորակետով թվերը մինչև 2 տասնորդական նիշ, կարող ենք օգտագործել <code>%.2lf</code>-ը <code>double</code>-ի համար և <code>%.2f</code>-ը՝ <code>float</code>-ի համար։</p>
               <div class="light-code-card">
                 <pre id="pre-ex-precision">#include &lt;stdio.h&gt;
-
 int main() {
     double number1 = 45.5385;
     float number2 = 45.0;
 
-    printf("%.2lf\\n", number1); // 45.54
-    printf("%.2f\\n", number2);  // 45.00
+    printf("%.2lf\\n", number1);
+    // 45.54
+    printf("%.2f\\n", number2);
+    // 45.00
+
     return 0;
 }</pre>
                 <textarea id="editor-ex-precision" class="inline-editor" style="display:none;">#include &lt;stdio.h&gt;
-
 int main() {
     double number1 = 45.5385;
     float number2 = 45.0;
 
-    printf("%.2lf\\n", number1); // 45.54
-    printf("%.2f\\n", number2);  // 45.00
+    printf("%.2lf\\n", number1);
+    // 45.54
+    printf("%.2f\\n", number2);
+    // 45.00
+
     return 0;
 }</textarea>
                 <div class="try-row">
@@ -297,25 +318,36 @@ int main() {
           {
             title: "++ և -- օպերատորների կիրառում",
             html: `
+              <p class="step-text"><code>++</code> օպերատորը ամբողջ թվային փոփոխականի արժեքը մեծացնում է 1-ով։ Նմանապես, <code>--</code> օպերատորը ամբողջ թվային փոփոխականի արժեքը փոքրացնում է 1-ով։</p>
               <div class="light-code-card">
                 <pre id="pre-ex-incdec">#include &lt;stdio.h&gt;
-
 int main() {
     int n1 = 5, n2 = 4;
+
+    // increase value of n1 by 1
     ++n1;
+
+    // decrease value of n2 by 1
     --n2;
+
     printf("n1 = %d\\n", n1);
     printf("n2 = %d", n2);
+
     return 0;
 }</pre>
                 <textarea id="editor-ex-incdec" class="inline-editor" style="display:none;">#include &lt;stdio.h&gt;
-
 int main() {
     int n1 = 5, n2 = 4;
+
+    // increase value of n1 by 1
     ++n1;
+
+    // decrease value of n2 by 1
     --n2;
+
     printf("n1 = %d\\n", n1);
     printf("n2 = %d", n2);
+
     return 0;
 }</textarea>
                 <div class="try-row">
@@ -325,38 +357,53 @@ int main() {
               </div>
               <div class="output-box" id="output-ex-incdec">n1 = 6
 n2 = 3</div>
+              <p class="step-text"><strong>Նշումներ․</strong></p>
+              <ul class="step-list">
+                <li><code>++</code> և <code>--</code> օպերատորները կարող են օգտագործվել միայն ամբողջ թվերի հետ։</li>
+                <li>Այս օպերատորները կարող են օգտագործվել նաև որպես վերջդիրներ (postfixes), օրինակ՝ <code>n1++</code> և <code>n2--</code>։</li>
+              </ul>
+              <p class="step-text"><code>++</code> և <code>--</code> օպերատորների մասին ավելին իմանալու համար Google-ում որոնեք <code>"increment and decrement operators"</code>։</p>
             `
           },
           {
             title: "Փոփոխականների չափը՝ sizeof()",
             html: `
+              <p class="step-text">Գոյություն ունի <code>sizeof</code> անունով օպերատոր, որը թույլ է տալիս պարզել արժեքների և փոփոխականների չափը։ Դրա շարահյուսությունն է՝</p>
+              <div class="light-code-card">
+                <pre>sizeof (variable)</pre>
+              </div>
+              <p class="step-text"><code>sizeof</code> օպերատորի վերադարձրած արդյունքը տպելու համար օգտագործում ենք կամ <code>%lu</code>, կամ <code>%zu</code> ֆորմատավորիչը։</p>
               <div class="light-code-card">
                 <pre id="pre-ex-sizeof">#include &lt;stdio.h&gt;
-
 int main() {
     int intType;
+    long int longType;
     float floatType;
     double doubleType;
     char charType;
 
-    printf("int: %zu\\n", sizeof(intType));
-    printf("float: %zu\\n", sizeof(floatType));
-    printf("double: %zu\\n", sizeof(doubleType));
+    // sizeof gives the size in bytes
+    printf("int: %zu \\n", sizeof(intType));
+    printf("float: %zu \\n", sizeof(floatType));
+    printf("double: %zu \\n", sizeof(doubleType));
     printf("char: %zu", sizeof(charType));
+
     return 0;
 }</pre>
                 <textarea id="editor-ex-sizeof" class="inline-editor" style="display:none;">#include &lt;stdio.h&gt;
-
 int main() {
     int intType;
+    long int longType;
     float floatType;
     double doubleType;
     char charType;
 
-    printf("int: %zu\\n", sizeof(intType));
-    printf("float: %zu\\n", sizeof(floatType));
-    printf("double: %zu\\n", sizeof(doubleType));
+    // sizeof gives the size in bytes
+    printf("int: %zu \\n", sizeof(intType));
+    printf("float: %zu \\n", sizeof(floatType));
+    printf("double: %zu \\n", sizeof(doubleType));
     printf("char: %zu", sizeof(charType));
+
     return 0;
 }</textarea>
                 <div class="try-row">
@@ -371,35 +418,44 @@ char: 1</div>
             `
           },
           {
-            title: "Երկու թվերի արժեքների փոխանակում (Swap)",
+            title: "Երկու թվերի արժեքների փոխանակում (Swap Two Numbers)",
             html: `
               <div class="light-code-card">
                 <pre id="pre-ex-swap">#include &lt;stdio.h&gt;
-
 int main() {
     int a = 5, b = 10, temp;
+
+    // swapping numbers
     temp = a;
     a = b;
     b = temp;
+
     printf("a = %d, b = %d", a, b);
-    return 0;
-}</pre>
+}
+
+// Output: a = 10, b = 5</pre>
                 <textarea id="editor-ex-swap" class="inline-editor" style="display:none;">#include &lt;stdio.h&gt;
-
 int main() {
     int a = 5, b = 10, temp;
+
+    // swapping numbers
     temp = a;
     a = b;
     b = temp;
+
     printf("a = %d, b = %d", a, b);
-    return 0;
-}</textarea>
+}
+
+// Output: a = 10, b = 5</textarea>
                 <div class="try-row">
                   <button class="try-btn" type="button" data-inline-try="ex-swap">Փորձիր ինքդ</button>
                   <button class="try-btn run" type="button" data-inline-run="ex-swap" style="display:none;">▶ Գործարկել</button>
                 </div>
               </div>
-              <div class="output-box" id="output-ex-swap">a = 10, b = 5</div>
+              <p class="step-text">Ծրագրում օգտագործել ենք <code>temp</code> փոփոխականը՝ <code>a</code>-ի արժեքը ժամանակավոր պահելու համար՝ <code>temp = a;</code>։</p>
+              <p class="step-text">Այնուհետև <code>b</code>-ի արժեքը վերագրվում է <code>a</code>-ին՝ <code>a = b;</code>։</p>
+              <p class="step-text">Վերջապես <code>temp</code>-ը (որը պահում է <code>a</code>-ի սկզբնական արժեքը) վերագրվում է <code>b</code>-ին՝ <code>b = temp;</code>։</p>
+              <p class="step-text">Հաջորդիվ կսկսենք նոր գլուխ՝ որոշումների կայացման (decision making) և ցիկլերի (loops) մասին։ Այս երկու հասկացությունները սովորելուց հետո կկարողանանք ստեղծել բազմաթիվ հետաքրքիր ծրագրեր։</p>
             `
           }
         ]
@@ -742,7 +798,7 @@ function renderPlayground() {
   if (!container) return;
 
   container.innerHTML = `
-    <div class="section-sub">C լեզվի խմբագրիչ (v7)</div>
+    <div class="section-sub">C լեզվի խմբագրիչ (v8)</div>
     <h1 class="section-title">C կոդի փորձադաշտ</h1>
     <div class="preset-row" id="c-presets">
       <button class="preset-btn" type="button" data-preset="basics">Հիմունքներ</button>
