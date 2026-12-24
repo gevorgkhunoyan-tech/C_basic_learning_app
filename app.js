@@ -455,7 +455,7 @@ int main() {
               <p class="step-text">Ծրագրում օգտագործել ենք <code>temp</code> փոփոխականը՝ <code>a</code>-ի արժեքը ժամանակավոր պահելու համար՝ <code>temp = a;</code>։</p>
               <p class="step-text">Այնուհետև <code>b</code>-ի արժեքը վերագրվում է <code>a</code>-ին՝ <code>a = b;</code>։</p>
               <p class="step-text">Վերջապես <code>temp</code>-ը (որը պահում է <code>a</code>-ի սկզբնական արժեքը) վերագրվում է <code>b</code>-ին՝ <code>b = temp;</code>։</p>
-              <p class="step-text">Հաջորդիվ կսկսենք նոր գլուխ՝ որոշումների կայացման (decision making) և ցիկլերի (loops) մասին։ Այս երկու հասկացությունները սովորելուց հետո կկարողանք ստեղծել բազմաթիվ հետաքրքիր ծրագրեր։</p>
+              <p class="step-text">Հաջորդիվ կսկսենք նոր գլուխ՝ որոշումների կայացման (decision making) և ցիկլերի (loops) մասին։ Այս երկու հասկացությունները սովորելուց հետո կկարողանանք ստեղծել բազմաթիվ հետաքրքիր ծրագրեր։</p>
             `
           }
         ]
@@ -465,9 +465,9 @@ int main() {
         type: "quiz_pack",
         questions: [
           {
-            question: "Which one in this code is a literal?",
+            question: "Այս կոդում ո՞րն է հաստատուն արժեքը (literal)։",
             code: "int age = 25;",
-            options: ["A. age", "B. int", "C. 25", "D. age = 25;"],
+            options: ["Ա. age", "Բ. int", "Գ. 25", "Դ. age = 25;"],
             answerIndex: 2,
             correctExplanation: "25-ը լիտերալ է, որը ներկայացնում է ֆիքսված արժեքը։",
             optionExplanations: {
@@ -477,9 +477,9 @@ int main() {
             }
           },
           {
-            question: "We include the stdio.h header file to use:",
+            question: "Ինչո՞ւ ենք ներառում stdio.h գրադարանային ֆայլը։",
             code: "",
-            options: ["A. main()", "B. printf()", "C. return 0", "D. All of above"],
+            options: ["Ա. main()", "Բ. printf()", "Գ. return 0", "Դ. Վերը նշված բոլորը"],
             answerIndex: 1,
             correctExplanation: "Այս գրադարանային ֆայլը տրամադրում է printf() ֆունկցիան։ Այն օգտագործվում է չակերտների մեջ գտնվող տողը տպելու համար։",
             optionExplanations: {
@@ -489,13 +489,13 @@ int main() {
             }
           },
           {
-            question: "What is the correct way to take an int input from the user?",
+            question: "Ո՞րն է օգտատիրոջից int տիպի մուտք ստանալու ճիշտ եղանակը։",
             code: "",
             options: [
-              'A. scanf("%d", &var);',
-              'B. printf("%d", var);',
-              "C. var = 25;",
-              'D. printf("Enter the value");'
+              'Ա. scanf("%d", &var);',
+              'Բ. printf("%d", var);',
+              "Գ. var = 25;",
+              'Դ. printf("Enter the value");'
             ],
             answerIndex: 0,
             correctExplanation: "scanf() ֆունկցիան վերցնում է մուտքը օգտատիրոջից և պահում փոփոխականում։ Որպեսզի scanf()-ը ճիշտ աշխատի, փոփոխականի անունից առաջ պետք է օգտագործել &։",
@@ -506,9 +506,9 @@ int main() {
             }
           },
           {
-            question: "The format specifier used for double variables is:",
+            question: "Ո՞ր ֆորմատավորիչն է օգտագործվում double փոփոխականների համար։",
             code: "",
-            options: ["A. %f", "B. %d", "C. %c", "D. %lf"],
+            options: ["Ա. %f", "Բ. %d", "Գ. %c", "Դ. %lf"],
             answerIndex: 3,
             correctExplanation: "%lf ֆորմատավորիչն օգտագործվում է double տիպի փոփոխականների մուտքագրման և ելքագրման համար։",
             optionExplanations: {
@@ -518,7 +518,7 @@ int main() {
             }
           },
           {
-            question: "What is the correct output of this code?",
+            question: "Ո՞րն է այս կոդի ճիշտ ելքը։",
             code: `#include <stdio.h>
 int main() {
     int x = 10;
@@ -527,7 +527,7 @@ int main() {
     printf(" %d", x);
     return 0;
 }`,
-            options: ["A. 10  10", "B. 10  9", "C. 10  19", "D. 19  19"],
+            options: ["Ա. 10  10", "Բ. 10  9", "Գ. 10  19", "Դ. 19  19"],
             answerIndex: 2,
             correctExplanation: "Սկզբում տպվում է x-ի արժեքը (10), ապա x = x + 9 արտահայտությամբ դառնում է 19 և տպվում է 19։",
             optionExplanations: {
@@ -537,10 +537,10 @@ int main() {
             }
           },
           {
-            question: "What is the data type of the variable x?",
+            question: "Ի՞նչ տվյալների տիպ ունի x փոփոխականը։",
             code: `int x = 5;
 float a = x;`,
-            options: ["A. float", "B. void", "C. int", "D. Both 1 and 2"],
+            options: ["Ա. float", "Բ. void", "Գ. int", "Դ. Ե՛վ 1-ը, և՛ 2-ը"],
             answerIndex: 2,
             correctExplanation: "x փոփոխականը հայտարարված է որպես int, իսկ a-ն՝ float (x-ի արժեքը ոչ բացահայտ փոխակերպվում է float-ի)։",
             optionExplanations: {
@@ -550,7 +550,7 @@ float a = x;`,
             }
           },
           {
-            question: "What is the output of this code?",
+            question: "Ո՞րն է այս կոդի ելքը։",
             code: `#include <stdio.h>
 int main() {
     int a = 5, b = 3, result;
@@ -558,7 +558,7 @@ int main() {
     printf("%d", result);
     return 0;
 }`,
-            options: ["A. 1", "B. 9", "C. 10", "D. None of the above"],
+            options: ["Ա. 1", "Բ. 9", "Գ. 10", "Դ. Նշվածներից ոչ մեկը"],
             answerIndex: 0,
             correctExplanation: "(5 * 2) - (3 * 3) = 10 - 9 = 1։",
             optionExplanations: {
@@ -901,7 +901,7 @@ function renderPlayground() {
   if (!container) return;
 
   container.innerHTML = `
-    <div class="section-sub">C լեզվի խմբագրիչ (v10)</div>
+    <div class="section-sub">C լեզվի խմբագրիչ (v11)</div>
     <h1 class="section-title">C կոդի փորձադաշտ</h1>
     <div class="preset-row" id="c-presets">
       <button class="preset-btn" type="button" data-preset="basics">Հիմունքներ</button>
