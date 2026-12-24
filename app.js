@@ -1014,13 +1014,6 @@ const practiceTasks = [
   }
 ];
 
-const BASE_OPTIONS = [
-  { base: 2, label: "Երկուական (Base 2)", prefix: "0b" },
-  { base: 4, label: "Չորսական (Base 4)", prefix: "0q" },
-  { base: 8, label: "Ութական (Base 8)", prefix: "0" },
-  { base: 16, label: "Տասնվեցական (Base 16)", prefix: "0x" }
-];
-
 function safeLoadJson(key) {
   try {
     const parsed = JSON.parse(localStorage.getItem(key) || "{}");
@@ -1125,68 +1118,6 @@ let practiceStatus = null;
 let playgroundCode = C_PRESETS.basics;
 let playgroundOutput = "Սպասում է գործարկմանը…";
 let playgroundWarnings = [];
-
-let converterInput = "42";
-let selectedBases = [2, 4, 8, 16];
-let customBase = 3;
-let includeCustomBase = false;
-let converterCopyMessage = "";
-
-function convertDecimalToBase(rawInput, base) {
-  const trimmed = String(rawInput || "").trim().replace(",", ".");
-  if (!trimmed || !/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(trimmed)) {
-    return { error: "Մուտքագրեք վավեր տասական թիվ (օրինակ՝ 42 կամ -15.5)։" };
-  }
-
-  const sign = trimmed.startsWith("-") ? "-" : "";
-  const unsigned = trimmed.replace(/^[+-]/, "");
-  const [intPartRaw, fracPartRaw] = unsigned.split(".");
-
-  let intVal;
-  try {
-    intVal = BigInt(intPartRaw || "0");
-  } catch (_) {
-    return { error: "Ամբողջ մասը չափազանց մեծ է։" };
-  }
-
-  const b = BigInt(base);
-  let intConverted = intVal === 0n ? "0" : "";
-  let temp = intVal;
-  while (temp > 0n) {
-    const rem = Number(temp % b);
-    intConverted = rem.toString(base).toUpperCase() + intConverted;
-    temp /= b;
-  }
-
-  let fracConverted = "";
-  if (fracPartRaw && fracPartRaw.length > 0) {
-    let frac = Number("0." + fracPartRaw);
-    if (Number.isFinite(frac) && frac > 0) {
-      const digits = [];
-      for (let i = 0; i < 8 && frac > 0; i++) {
-        frac *= base;
-        const digit = Math.floor(frac + 1e-12);
-        digits.push(digit.toString(base).toUpperCase());
-        frac -= digit;
-      }
-      if (digits.length) fracConverted = "." + digits.join("");
-    }
-  }
-
-  let twoCompl8 = "";
-  if (sign === "-" && !fracConverted) {
-    const num = Number(intPartRaw || "0");
-    if (num <= 128) {
-      const v8 = ((-num) & 0xff).toString(2).padStart(8, "0");
-      twoCompl8 = v8;
-    }
-  }
-
-  return {
-    value: `${sign}${intConverted}${fracConverted}`,
-    twoCompl8
-  };
-}
 
 function evalArithmeticExpr(expr, env) {
   let cleaned = String(expr || "").trim();
@@ -1570,149 +1501,6 @@ function simulateCProgram(code) {
 
 function simulateCOutput(code) {
   return simulateCProgram(code).output;
-}
-
-function renderConverter() {
-  setChromeMode(false);
-  currentView = "converter";
-  setActiveNav("converter");
-  const container = document.getElementById("view-container");
-  if (!container) return;
-
-  const activeBases = [...selectedBases];
-  if (includeCustomBase && !activeBases.includes(customBase)) {
-    activeBases.push(customBase);
-  }
-  activeBases.sort((a, b) => a - b);
-
-  const cardsHtml = activeBases.length
-    ? activeBases.map(base => {
-        const opt = BASE_OPTIONS.find(o => o.base === base);
-        const label = opt ? opt.label : `Հիմք ${base} (Base ${base})`;
-        const converted = convertDecimalToBase(converterInput, base);
-        if (converted.error) {
-          return `
-            <div class="result-card">
-              <div class="result-card-head"><span>${escapeHtml(label)}</span></div>
-              <div class="status-banner warn" style="margin-top:4px;">${escapeHtml(converted.error)}</div>
-            </div>
-          `;
-        }
-        return `
-          <div class="result-card">
-            <div class="result-card-head">
-              <span>${escapeHtml(label)}</span>
-              <button class="copy-mini-btn" type="button" data-copy-val="${escapeHtml(converted.value)}">Պատճենել</button>
-            </div>
-            <div class="result-card-value">${escapeHtml(converted.value)}</div>
-            ${converted.twoCompl8 ? `<div class="section-sub" style="margin-top:6px;">8-բիթ Two's Complement: <code>${escapeHtml(converted.twoCompl8)}</code></div>` : ""}
-          </div>
-        `;
-      }).join("")
-    : `<div class="status-banner warn">Ընտրեք առնվազն մեկ փոխարկման համակարգ։</div>`;
-
-  container.innerHTML = `
-    <div class="section-sub">Հաշվարկային գործիք</div>
-    <h1 class="section-title">Տասական թվերի փոխարկիչ</h1>
-    <div class="lesson-card">
-      <label for="dec-input" class="section-sub" style="display:block;margin-bottom:6px;font-weight:700;color:#1e2240;">Մուտքագրեք տասական թիվ (Base 10)</label>
-      <input id="dec-input" class="converter-input" type="text" value="${escapeHtml(converterInput)}" placeholder="Օրինակ՝ 42, -13, 10.5" />
-
-      <div class="preset-row" id="dec-samples">
-        <button class="preset-btn" type="button" data-sample="0">0</button>
-        <button class="preset-btn" type="button" data-sample="10">10</button>
-        <button class="preset-btn" type="button" data-sample="42">42</button>
-        <button class="preset-btn" type="button" data-sample="255">255</button>
-        <button class="preset-btn" type="button" data-sample="-13">-13</button>
-      </div>
-
-      <div class="section-sub" style="margin:8px 0 6px;font-weight:700;color:#1e2240;">Ընտրեք փոխարկման տեսակները</div>
-      <div class="base-chips" id="base-chips">
-        ${BASE_OPTIONS.map(opt => {
-          const isSel = selectedBases.includes(opt.base);
-          return `<button class="base-chip ${isSel ? "active" : ""}" type="button" data-base="${opt.base}">${isSel ? "✓ " : ""}${opt.label}</button>`;
-        }).join("")}
-      </div>
-
-      <div class="custom-base-row">
-        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
-          <input type="checkbox" id="toggle-custom-base" ${includeCustomBase ? "checked" : ""} />
-          <span>Այլ հիմք՝</span>
-        </label>
-        <select id="custom-base-select" class="custom-base-select">
-          ${Array.from({ length: 35 }, (_, i) => i + 2)
-            .filter(b => ![2, 4, 8, 16].includes(b))
-            .map(b => `<option value="${b}" ${b === customBase ? "selected" : ""}>Base ${b}</option>`)
-            .join("")}
-        </select>
-        ${converterCopyMessage ? `<span style="margin-left:auto;color:#16a34a;font-weight:700;">${escapeHtml(converterCopyMessage)}</span>` : ""}
-      </div>
-    </div>
-
-    ${cardsHtml}
-  `;
-
-  const inputEl = document.getElementById("dec-input");
-  inputEl?.addEventListener("input", () => {
-    converterInput = inputEl.value;
-    converterCopyMessage = "";
-    renderConverter();
-    const nextInput = document.getElementById("dec-input");
-    if (nextInput) {
-      nextInput.focus();
-      const len = nextInput.value.length;
-      nextInput.setSelectionRange(len, len);
-    }
-  });
-
-  document.getElementById("dec-samples")?.addEventListener("click", e => {
-    const btn = e.target.closest("[data-sample]");
-    if (!btn) return;
-    converterInput = btn.dataset.sample;
-    converterCopyMessage = "";
-    renderConverter();
-  });
-
-  document.getElementById("base-chips")?.addEventListener("click", e => {
-    const chip = e.target.closest("[data-base]");
-    if (!chip) return;
-    const base = Number(chip.dataset.base);
-    if (selectedBases.includes(base)) {
-      selectedBases = selectedBases.filter(b => b !== base);
-    } else {
-      selectedBases = [...selectedBases, base];
-    }
-    converterCopyMessage = "";
-    renderConverter();
-  });
-
-  document.getElementById("toggle-custom-base")?.addEventListener("change", e => {
-    includeCustomBase = e.target.checked;
-    converterCopyMessage = "";
-    renderConverter();
-  });
-
-  document.getElementById("custom-base-select")?.addEventListener("change", e => {
-    customBase = Number(e.target.value);
-    includeCustomBase = true;
-    converterCopyMessage = "";
-    renderConverter();
-  });
-
-  container.querySelectorAll("[data-copy-val]").forEach(btn => {
-    btn.addEventListener("click", async () => {
-      const val = btn.dataset.copyVal || "";
-      try {
-        await navigator.clipboard.writeText(val);
-        converterCopyMessage = `Պատճենվեց՝ ${val}`;
-      } catch (_) {
-        converterCopyMessage = val;
-      }
-      renderConverter();
-    });
-  });
-
-  updateTotalProgress();
 }
 
 function renderPlayground() {
@@ -2133,8 +1921,7 @@ document.addEventListener("DOMContentLoaded", () => {
       else if (view === "lessons") renderLessons();
       else if (view === "practice") { practiceStatus = null; renderPractice(); }
       else if (view === "code") renderPlayground();
-      else if (view === "converter") renderConverter();
     });
   });
   renderChapters();
-});  
+});
