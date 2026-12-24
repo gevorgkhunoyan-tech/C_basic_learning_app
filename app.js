@@ -1112,6 +1112,148 @@ int main() {
         ]
       },
       {
+        title: "Տիպերի փոխակերպում",
+        type: "steps",
+        steps: [
+          {
+            title: "Տիպերի փոխակերպում",
+            html: `
+              <p class="step-text">C ծրագրավորման մեջ որոշ դեպքերում հնարավոր է տվյալները մի տիպից փոխակերպել մյուսին։ Սկսենք պարզ օրինակից։</p>
+              <div class="light-code-card">
+                <pre id="pre-tc-implicit">#include &lt;stdio.h&gt;
+
+int main() {
+    double x;
+    x = 5;
+    printf("%lf", x); // 5.000000
+
+    return 0;
+}</pre>
+                <textarea id="editor-tc-implicit" class="inline-editor" style="display:none;">#include &lt;stdio.h&gt;
+
+int main() {
+    double x;
+    x = 5;
+    printf("%lf", x); // 5.000000
+
+    return 0;
+}</textarea>
+                <div class="try-row">
+                  <button class="try-btn" type="button" data-inline-try="tc-implicit">Փորձիր ինքդ</button>
+                  <button class="try-btn run" type="button" data-inline-run="tc-implicit" style="display:none;">▶ Գործարկել</button>
+                </div>
+              </div>
+              <div class="output-box" id="output-tc-implicit">5.000000</div>
+              <p class="step-text">Այստեղ <code>5</code> ամբողջ արժեքը վերագրվում է <code>double</code> տիպի <code>x</code> փոփոխականին։ Կոմպիլյատորը ինքնաբերաբար <code>5</code>-ը դարձնում է <code>5.000000</code>։ Սա կոչվում է <strong>ոչ բացահայտ (implicit) փոխակերպում</strong>։</p>
+            `
+          },
+          {
+            title: "Օրինակ․ Տիպերի փոխակերպում",
+            html: `
+              <p class="step-text">Այս օրինակում կգումարենք <code>double</code> և <code>int</code> արժեքներ։</p>
+              <div class="light-code-card">
+                <pre id="pre-tc-add">#include &lt;stdio.h&gt;
+
+int main() {
+    double n1 = 5.4, sum;
+
+    sum = 5 + n1;
+
+    printf("%lf", sum); // 10.400000
+
+    return 0;
+}</pre>
+                <textarea id="editor-tc-add" class="inline-editor" style="display:none;">#include &lt;stdio.h&gt;
+
+int main() {
+    double n1 = 5.4, sum;
+
+    sum = 5 + n1;
+
+    printf("%lf", sum); // 10.400000
+
+    return 0;
+}</textarea>
+                <div class="try-row">
+                  <button class="try-btn" type="button" data-inline-try="tc-add">Փորձիր ինքդ</button>
+                  <button class="try-btn run" type="button" data-inline-run="tc-add" style="display:none;">▶ Գործարկել</button>
+                </div>
+              </div>
+              <div class="output-box" id="output-tc-add">10.400000</div>
+              <p class="step-text"><code>sum = 5 + n1;</code> հրամանում <code>5</code>-ը ինքնաբերաբար փոխակերպվում է <code>5.0</code>-ի՝ <code>n1</code>-ին գումարվելուց առաջ։</p>
+            `
+          },
+          {
+            title: "Տվյալների կորուստ փոխակերպման ժամանակ",
+            html: `
+              <p class="step-text">Երբ ավելի մեծ չափի տվյալը փոխակերպվում է ավելի փոքր չափի տիպի (օրինակ՝ <code>double</code> → <code>int</code>), կարող է տեղի ունենալ տվյալների կորուստ։</p>
+              <div class="light-code-card">
+                <pre id="pre-tc-loss">#include &lt;stdio.h&gt;
+
+int main() {
+    double a = 5.4;
+    int sum, b = 5;
+    sum = a + b;
+
+    printf("%d", sum); // 10
+    return 0;
+}</pre>
+                <textarea id="editor-tc-loss" class="inline-editor" style="display:none;">#include &lt;stdio.h&gt;
+
+int main() {
+    double a = 5.4;
+    int sum, b = 5;
+    sum = a + b;
+
+    printf("%d", sum); // 10
+    return 0;
+}</textarea>
+                <div class="try-row">
+                  <button class="try-btn" type="button" data-inline-try="tc-loss">Փորձիր ինքդ</button>
+                  <button class="try-btn run" type="button" data-inline-run="tc-loss" style="display:none;">▶ Գործարկել</button>
+                </div>
+              </div>
+              <div class="output-box" id="output-tc-loss">10</div>
+              <p class="step-text">Քանի որ <code>sum</code>-ը <code>int</code> է, ստորակետից հետո մասը կորչում է։</p>
+            `
+          },
+          {
+            title: "Բացահայտ (Explicit) տիպերի փոխակերպում",
+            html: `
+              <p class="step-text">Կարող ենք տվյալները մի տիպից մյուսին փոխակերպել նաև ձեռքով՝ <strong>բացահայտ փոխակերպմամբ (casting)</strong>։</p>
+              <div class="light-code-card">
+                <pre id="pre-tc-explicit">#include &lt;stdio.h&gt;
+
+int main() {
+    int a = 48, b = 7;
+    double result;
+    result = (double) a / b;
+
+    printf("%lf", result); // 6.857143
+    return 0;
+}</pre>
+                <textarea id="editor-tc-explicit" class="inline-editor" style="display:none;">#include &lt;stdio.h&gt;
+
+int main() {
+    int a = 48, b = 7;
+    double result;
+    result = (double) a / b;
+
+    printf("%lf", result); // 6.857143
+    return 0;
+}</textarea>
+                <div class="try-row">
+                  <button class="try-btn" type="button" data-inline-try="tc-explicit">Փորձիր ինքդ</button>
+                  <button class="try-btn run" type="button" data-inline-run="tc-explicit" style="display:none;">▶ Գործարկել</button>
+                </div>
+              </div>
+              <div class="output-box" id="output-tc-explicit">6.857143</div>
+              <p class="step-text"><code>result = (double) a / b;</code> հրամանում <code>a</code>-ն բացահայտ դարձնում ենք <code>double</code>, որպեսզի բաժանումը լինի կոտորակային։ Նույն կերպ <code>(int)</code>-ով կարող ենք դարձնել ամբողջ թիվ։</p>
+            `
+          }
+        ]
+      },
+      {
         title: "Անցնել թեստը",
         type: "quiz",
         question: "Ո՞ր ֆունկցիայից է սկսվում C ծրագրի կատարումը։",
@@ -1146,231 +1288,33 @@ int main() {
 ];
 
 const practiceTasks = [
-  {
-    id: "task-1",
-    level: "Հեշտ",
-    title: "Առաջադրանք 1․ Ողջույնի տպում",
-    description: "Տպեք «Barev Hayastan!» տեքստը։",
-    expectedOutput: "Barev Hayastan!",
-    hint: 'Օգտագործեք printf("Barev Hayastan!");',
-    starterCode: '#include <stdio.h>\n\nint main() {\n    // Գրեք ձեր կոդը այստեղ\n    return 0;\n}'
-  },
-  {
-    id: "task-2",
-    level: "Հեշտ",
-    title: "Առաջադրանք 2․ Նոր տող (\\n)",
-    description: "Տպեք «Line 1»-ը առաջին տողում և «Line 2»-ը երկրորդ տողում։",
-    expectedOutput: "Line 1\nLine 2",
-    hint: 'Օգտագործեք printf("Line 1\\nLine 2");',
-    starterCode: '#include <stdio.h>\n\nint main() {\n    return 0;\n}'
-  },
-  {
-    id: "task-3",
-    level: "Հեշտ",
-    title: "Առաջադրանք 3․ int փոփոխականի տպում",
-    description: "Տպեք «Tariq: 25»՝ օգտագործելով age փոփոխականը։",
-    expectedOutput: "Tariq: 25",
-    hint: 'Օգտագործեք printf("Tariq: %d", age);',
-    starterCode: "#include <stdio.h>\n\nint main() {\n    int age = 25;\n    return 0;\n}"
-  },
-  {
-    id: "task-4",
-    level: "Հեշտ",
-    title: "Առաջադրանք 4․ char սիմվոլի տպում",
-    description: "Տպեք «Tar: h»՝ օգտագործելով c փոփոխականը և %c նշիչը։",
-    expectedOutput: "Tar: h",
-    hint: 'Օգտագործեք printf("Tar: %c", c);',
-    starterCode: "#include <stdio.h>\n\nint main() {\n    char c = 'h';\n    return 0;\n}"
-  },
-  {
-    id: "task-5",
-    level: "Միջին",
-    title: "Առաջադրանք 5․ Մի քանի փոփոխական",
-    description: "Տպեք «age: 25, score: 95.50»՝ օգտագործելով %d և %.2f նշիչները։",
-    expectedOutput: "age: 25, score: 95.50",
-    hint: 'Օգտագործեք printf("age: %d, score: %.2f", age, score);',
-    starterCode: "#include <stdio.h>\n\nint main() {\n    int age = 25;\n    double score = 95.5;\n    return 0;\n}"
-  },
-  {
-    id: "task-6",
-    level: "Միջին",
-    title: "Առաջադրանք 6․ scanf() և մեկնաբանություն",
-    description: "Ավելացրեք մեկնաբանություն, կարդացեք id-ն scanf(\"%d\", &id);-ով և տպեք «id = 25»։",
-    expectedOutput: "id = 25",
-    hint: 'Օգտագործեք scanf("%d", &id); և printf("id = %d", id);',
-    starterCode: '#include <stdio.h>\n\nint main() {\n    int id;\n    // Ավելացրեք մուտքագրումը\n    return 0;\n}'
-  },
-  {
-    id: "task-7",
-    level: "Միջին",
-    title: "Առաջադրանք 7․ for ցիկլ",
-    description: "Տպեք «1 2 3 4 5 » ելքը՝ օգտագործելով for ցիկլ։",
-    expectedOutput: "1 2 3 4 5 ",
-    hint: 'Օգտագործեք for (int i = 1; i <= 5; i++) printf("%d ", i);',
-    starterCode: '#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 5; i++) {\n        printf("%d ", i);\n    }\n    return 0;\n}'
-  },
-  {
-    id: "task-8",
-    level: "Միջին",
-    title: "Առաջադրանք 8․ if / else պայման",
-    description: "Եթե score >= 75, տպեք «Pass», հակառակ դեպքում՝ «Fail»։",
-    expectedOutput: "Pass",
-    hint: 'Օգտագործեք if (score >= 75) { printf("Pass"); }',
-    starterCode: '#include <stdio.h>\n\nint main() {\n    int score = 85;\n    return 0;\n}'
-  },
-  {
-    id: "task-9",
-    level: "Բարդ",
-    title: "Առաջադրանք 9․ while հաշվիչ",
-    description: "Նվազեցրեք n-ը 3-ից մինչև 1 և տպեք «3 2 1 »։",
-    expectedOutput: "3 2 1 ",
-    hint: 'Օգտագործեք while (n > 0) { printf("%d ", n); n--; }',
-    starterCode: '#include <stdio.h>\n\nint main() {\n    int n = 3;\n    return 0;\n}'
-  },
-  {
-    id: "task-10",
-    level: "Բարդ",
-    title: "Առաջադրանք 10․ Զանգված և ցուցիչ",
-    description: "Ստեղծեք arr[3] = {10, 20, 30} զանգվածը, ptr ցուցիչը և տպեք «30» (օգտագործելով *(ptr + 2))։",
-    expectedOutput: "30",
-    hint: 'Օգտագործեք int *ptr = arr; և printf("%d", *(ptr + 2));',
-    starterCode: '#include <stdio.h>\n\nint main() {\n    int arr[3] = {10, 20, 30};\n    int *ptr = arr;\n    return 0;\n}'
-  },
-  {
-    id: "task-11",
-    level: "Հեշտ",
-    title: "Առաջադրանք 11․ Երկու թվերի գումարը",
-    description: "Հաշվեք a = 12 և b = 8 թվերի գումարը և տպեք «Sum = 20»։",
-    expectedOutput: "Sum = 20",
-    hint: 'Օգտագործեք printf("Sum = %d", a + b);',
-    starterCode: '#include <stdio.h>\n\nint main() {\n    int a = 12, b = 8;\n    return 0;\n}'
-  },
-  {
-    id: "task-12",
-    level: "Հեշտ",
-    title: "Առաջադրանք 12․ Նշանի փոփոխում",
-    description: "Տպեք x = 7 թվի հակառակ նշանով արժեքը՝ «-7»։",
-    expectedOutput: "-7",
-    hint: 'Օգտագործեք printf("%d", -x);',
-    starterCode: '#include <stdio.h>\n\nint main() {\n    int x = 7;\n    return 0;\n}'
-  },
-  {
-    id: "task-13",
-    level: "Հեշտ",
-    title: "Առաջադրանք 13․ Տարիքի հաշվարկ (2026)",
-    description: "Հաշվեք 1981 ծննդյան տարեթվի տարիքը 2026 թ.-ի դրությամբ և տպեք «Age: 45»։",
-    expectedOutput: "Age: 45",
-    hint: 'Օգտագործեք int age = 2026 - birthYear;',
-    starterCode: '#include <stdio.h>\n\nint main() {\n    int birthYear = 1981;\n    return 0;\n}'
-  },
-  {
-    id: "task-14",
-    level: "Հեշտ",
-    title: "Առաջադրանք 14․ Ուղղանկյան պարագիծ և մակերես",
-    description: "a = 5 և b = 4 ուղղանկյան համար տպեք «P = 18, S = 20»։",
-    expectedOutput: "P = 18, S = 20",
-    hint: 'P = 2 * (a + b), S = a * b',
-    starterCode: '#include <stdio.h>\n\nint main() {\n    int a = 5, b = 4;\n    return 0;\n}'
-  },
-  {
-    id: "task-15",
-    level: "Միջին",
-    title: "Առաջադրանք 15․ Ցելսիուս → Ֆարենհայտ",
-    description: "Փոխակերպեք c = 100 Ցելսիուսը Ֆարենհայտի (F = c * 1.8 + 32) և տպեք «F = 212.0»։",
-    expectedOutput: "F = 212.0",
-    hint: 'Օգտագործեք printf("F = %.1f", c * 1.8 + 32);',
-    starterCode: '#include <stdio.h>\n\nint main() {\n    double c = 100;\n    return 0;\n}'
-  },
-  {
-    id: "task-16",
-    level: "Միջին",
-    title: "Առաջադրանք 16․ Բիթային Even / Odd",
-    description: "Առանց %-ի, բիթային & օպերատորով ստուգեք x = 14-ը և տպեք «Even»։",
-    expectedOutput: "Even",
-    hint: 'Օգտագործեք if ((x & 1) == 0) printf("Even"); else printf("Odd");',
-    starterCode: '#include <stdio.h>\n\nint main() {\n    int x = 14;\n    return 0;\n}'
-  },
-  {
-    id: "task-17",
-    level: "Միջին",
-    title: "Առաջադրանք 17․ Եռակի օպերատոր (?:)",
-    description: "Տպեք a = 15 և b = 9 թվերից փոքրը՝ «Min = 9»։",
-    expectedOutput: "Min = 9",
-    hint: 'Օգտագործեք int min = (a < b) ? a : b;',
-    starterCode: '#include <stdio.h>\n\nint main() {\n    int a = 15, b = 9;\n    return 0;\n}'
-  },
-  {
-    id: "task-18",
-    level: "Միջին",
-    title: "Առաջադրանք 18․ Բիթային տեղաշարժ (1 << n)",
-    description: "Հաշվեք 2^5-ը << օպերատորով և տպեք «32»։",
-    expectedOutput: "32",
-    hint: 'Օգտագործեք printf("%d", 1 << 5);',
-    starterCode: '#include <stdio.h>\n\nint main() {\n    int n = 5;\n    return 0;\n}'
-  },
-  {
-    id: "task-19",
-    level: "Բարդ",
-    title: "Առաջադրանք 19․ Ֆակտորիալ (for)",
-    description: "Հաշվեք 5!-ը for ցիկլով և տպեք «120»։",
-    expectedOutput: "120",
-    hint: 'Օգտագործեք int fact = 1; for (int i = 1; i <= 5; i++) fact *= i;',
-    starterCode: '#include <stdio.h>\n\nint main() {\n    int n = 5, fact = 1;\n    return 0;\n}'
-  },
-  {
-    id: "task-20",
-    level: "Բարդ",
-    title: "Առաջադրանք 20․ Քննության ստուգում",
-    description: "Եթե score-ը 65..100 միջակայքում է, տպեք «Pass»։",
-    expectedOutput: "Pass",
-    hint: 'Օգտագործեք if (score >= 65 && score <= 100) printf("Pass");',
-    starterCode: '#include <stdio.h>\n\nint main() {\n    int score = 83;\n    return 0;\n}'
-  },
-  {
-    id: "task-21",
-    level: "Հեշտ",
-    title: "Առաջադրանք 21․ Ամբողջ քանորդ և մնացորդ",
-    description: "a = 13, b = 4 դեպքում տպեք «quotient = 3, remainder = 1»։",
-    expectedOutput: "quotient = 3, remainder = 1",
-    hint: 'Օգտագործեք a / b և a % b օպերատորները։',
-    starterCode: '#include <stdio.h>\n\nint main() {\n    int a = 13, b = 4;\n    return 0;\n}'
-  },
-  {
-    id: "task-22",
-    level: "Հեշտ",
-    title: "Առաջադրանք 22․ Կոտորակային բաժանում",
-    description: "c = 13.0, d = 4.0 դեպքում տպեք «3.25» (%.2lf)։",
-    expectedOutput: "3.25",
-    hint: 'Օգտագործեք printf("%.2lf", c / d);',
-    starterCode: '#include <stdio.h>\n\nint main() {\n    double c = 13.0, d = 4.0;\n    return 0;\n}'
-  },
-  {
-    id: "task-23",
-    level: "Միջին",
-    title: "Առաջադրանք 23․ Բարդ վերագրում (+=, -=)",
-    description: "a = 13, b = 4 դեպքում կատարեք a += b; ապա a -= 10; և տպեք «a = 7»։",
-    expectedOutput: "a = 7",
-    hint: 'a += b; a -= 10; printf("a = %d", a);',
-    starterCode: '#include <stdio.h>\n\nint main() {\n    int a = 13, b = 4;\n    return 0;\n}'
-  },
-  {
-    id: "task-24",
-    level: "Միջին",
-    title: "Առաջադրանք 24․ Օպերատորների առաջնահերթություն",
-    description: "Հաշվեք a = 10 - 4 * 2; և տպեք «2»։",
-    expectedOutput: "2",
-    hint: 'Բազմապատկումը կատարվում է հանումից առաջ՝ 10 - (4 * 2) = 2։',
-    starterCode: '#include <stdio.h>\n\nint main() {\n    int a = 10 - 4 * 2;\n    return 0;\n}'
-  },
-  {
-    id: "task-25",
-    level: "Բարդ",
-    title: "Առաջադրանք 25․ *= և %=",
-    description: "a = 13 դեպքում կատարեք a *= 2; ապա a %= 5; և տպեք «a = 1»։",
-    expectedOutput: "a = 1",
-    hint: '13 * 2 = 26, 26 % 5 = 1։',
-    starterCode: '#include <stdio.h>\n\nint main() {\n    int a = 13;\n    return 0;\n}'
-  }
+  { id: "task-1", level: "Հեշտ", title: "Առաջադրանք 1․ Ողջույնի տպում", description: "Տպեք «Barev Hayastan!» տեքստը։", expectedOutput: "Barev Hayastan!", hint: 'Օգտագործեք printf("Barev Hayastan!");', starterCode: '#include <stdio.h>\n\nint main() {\n    // Գրեք ձեր կոդը այստեղ\n    return 0;\n}' },
+  { id: "task-2", level: "Հեշտ", title: "Առաջադրանք 2․ Նոր տող (\\n)", description: "Տպեք «Line 1»-ը առաջին տողում և «Line 2»-ը երկրորդ տողում։", expectedOutput: "Line 1\nLine 2", hint: 'Օգտագործեք printf("Line 1\\nLine 2");', starterCode: '#include <stdio.h>\n\nint main() {\n    return 0;\n}' },
+  { id: "task-3", level: "Հեշտ", title: "Առաջադրանք 3․ int փոփոխականի տպում", description: "Տպեք «Tariq: 25»՝ օգտագործելով age փոփոխականը։", expectedOutput: "Tariq: 25", hint: 'Օգտագործեք printf("Tariq: %d", age);', starterCode: "#include <stdio.h>\n\nint main() {\n    int age = 25;\n    return 0;\n}" },
+  { id: "task-4", level: "Հեշտ", title: "Առաջադրանք 4․ char սիմվոլի տպում", description: "Տպեք «Tar: h»՝ օգտագործելով c փոփոխականը և %c նշիչը։", expectedOutput: "Tar: h", hint: 'Օգտագործեք printf("Tar: %c", c);', starterCode: "#include <stdio.h>\n\nint main() {\n    char c = 'h';\n    return 0;\n}" },
+  { id: "task-5", level: "Միջին", title: "Առաջադրանք 5․ Մի քանի փոփոխական", description: "Տպեք «age: 25, score: 95.50»՝ օգտագործելով %d և %.2f նշիչները։", expectedOutput: "age: 25, score: 95.50", hint: 'Օգտագործեք printf("age: %d, score: %.2f", age, score);', starterCode: "#include <stdio.h>\n\nint main() {\n    int age = 25;\n    double score = 95.5;\n    return 0;\n}" },
+  { id: "task-6", level: "Միջին", title: "Առաջադրանք 6․ scanf() և մեկնաբանություն", description: "Ավելացրեք մեկնաբանություն, կարդացեք id-ն scanf(\"%d\", &id);-ով և տպեք «id = 25»։", expectedOutput: "id = 25", hint: 'Օգտագործեք scanf("%d", &id); և printf("id = %d", id);', starterCode: '#include <stdio.h>\n\nint main() {\n    int id;\n    // Ավելացրեք մուտքագրումը\n    return 0;\n}' },
+  { id: "task-7", level: "Միջին", title: "Առաջադրանք 7․ for ցիկլ", description: "Տպեք «1 2 3 4 5 » ելքը՝ օգտագործելով for ցիկլ։", expectedOutput: "1 2 3 4 5 ", hint: 'Օգտագործեք for (int i = 1; i <= 5; i++) printf("%d ", i);', starterCode: '#include <stdio.h>\n\nint main() {\n    for (int i = 1; i <= 5; i++) {\n        printf("%d ", i);\n    }\n    return 0;\n}' },
+  { id: "task-8", level: "Միջին", title: "Առաջադրանք 8․ if / else պայման", description: "Եթե score >= 75, տպեք «Pass», հակառակ դեպքում՝ «Fail»։", expectedOutput: "Pass", hint: 'Օգտագործեք if (score >= 75) { printf("Pass"); }', starterCode: '#include <stdio.h>\n\nint main() {\n    int score = 85;\n    return 0;\n}' },
+  { id: "task-9", level: "Բարդ", title: "Առաջադրանք 9․ while հաշվիչ", description: "Նվազեցրեք n-ը 3-ից մինչև 1 և տպեք «3 2 1 »։", expectedOutput: "3 2 1 ", hint: 'Օգտագործեք while (n > 0) { printf("%d ", n); n--; }', starterCode: '#include <stdio.h>\n\nint main() {\n    int n = 3;\n    return 0;\n}' },
+  { id: "task-10", level: "Բարդ", title: "Առաջադրանք 10․ Զանգված և ցուցիչ", description: "Ստեղծեք arr[3] = {10, 20, 30} զանգվածը, ptr ցուցիչը և տպեք «30» (օգտագործելով *(ptr + 2))։", expectedOutput: "30", hint: 'Օգտագործեք int *ptr = arr; և printf("%d", *(ptr + 2));', starterCode: '#include <stdio.h>\n\nint main() {\n    int arr[3] = {10, 20, 30};\n    int *ptr = arr;\n    return 0;\n}' },
+  { id: "task-11", level: "Հեշտ", title: "Առաջադրանք 11․ Երկու թվերի գումարը", description: "Հաշվեք a = 12 և b = 8 թվերի գումարը և տպեք «Sum = 20»։", expectedOutput: "Sum = 20", hint: 'Օգտագործեք printf("Sum = %d", a + b);', starterCode: '#include <stdio.h>\n\nint main() {\n    int a = 12, b = 8;\n    return 0;\n}' },
+  { id: "task-12", level: "Հեշտ", title: "Առաջադրանք 12․ Նշանի փոփոխում", description: "Տպեք x = 7 թվի հակառակ նշանով արժեքը՝ «-7»։", expectedOutput: "-7", hint: 'Օգտագործեք printf("%d", -x);', starterCode: '#include <stdio.h>\n\nint main() {\n    int x = 7;\n    return 0;\n}' },
+  { id: "task-13", level: "Հեշտ", title: "Առաջադրանք 13․ Տարիքի հաշվարկ (2026)", description: "Հաշվեք 1981 ծննդյան տարեթվի տարիքը 2026 թ.-ի դրությամբ և տպեք «Age: 45»։", expectedOutput: "Age: 45", hint: 'Օգտագործեք int age = 2026 - birthYear;', starterCode: '#include <stdio.h>\n\nint main() {\n    int birthYear = 1981;\n    return 0;\n}' },
+  { id: "task-14", level: "Հեշտ", title: "Առաջադրանք 14․ Ուղղանկյան պարագիծ և մակերես", description: "a = 5 և b = 4 ուղղանկյան համար տպեք «P = 18, S = 20»։", expectedOutput: "P = 18, S = 20", hint: 'P = 2 * (a + b), S = a * b', starterCode: '#include <stdio.h>\n\nint main() {\n    int a = 5, b = 4;\n    return 0;\n}' },
+  { id: "task-15", level: "Միջին", title: "Առաջադրանք 15․ Ցելսիուս → Ֆարենհայտ", description: "Փոխակերպեք c = 100 Ցելսիուսը Ֆարենհայտի (F = c * 1.8 + 32) և տպեք «F = 212.0»։", expectedOutput: "F = 212.0", hint: 'Օգտագործեք printf("F = %.1f", c * 1.8 + 32);', starterCode: '#include <stdio.h>\n\nint main() {\n    double c = 100;\n    return 0;\n}' },
+  { id: "task-16", level: "Միջին", title: "Առաջադրանք 16․ Բիթային Even / Odd", description: "Առանց %-ի, բիթային & օպերատորով ստուգեք x = 14-ը և տպեք «Even»։", expectedOutput: "Even", hint: 'Օգտագործեք if ((x & 1) == 0) printf("Even"); else printf("Odd");', starterCode: '#include <stdio.h>\n\nint main() {\n    int x = 14;\n    return 0;\n}' },
+  { id: "task-17", level: "Միջին", title: "Առաջադրանք 17․ Եռակի օպերատոր (?:)", description: "Տպեք a = 15 և b = 9 թվերից փոքրը՝ «Min = 9»։", expectedOutput: "Min = 9", hint: 'Օգտագործեք int min = (a < b) ? a : b;', starterCode: '#include <stdio.h>\n\nint main() {\n    int a = 15, b = 9;\n    return 0;\n}' },
+  { id: "task-18", level: "Միջին", title: "Առաջադրանք 18․ Բիթային տեղաշարժ (1 << n)", description: "Հաշվեք 2^5-ը << օպերատորով և տպեք «32»։", expectedOutput: "32", hint: 'Օգտագործեք printf("%d", 1 << 5);', starterCode: '#include <stdio.h>\n\nint main() {\n    int n = 5;\n    return 0;\n}' },
+  { id: "task-19", level: "Բարդ", title: "Առաջադրանք 19․ Ֆակտորիալ (for)", description: "Հաշվեք 5!-ը for ցիկլով և տպեք «120»։", expectedOutput: "120", hint: 'Օգտագործեք int fact = 1; for (int i = 1; i <= 5; i++) fact *= i;', starterCode: '#include <stdio.h>\n\nint main() {\n    int n = 5, fact = 1;\n    return 0;\n}' },
+  { id: "task-20", level: "Բարդ", title: "Առաջադրանք 20․ Քննության ստուգում", description: "Եթե score-ը 65..100 միջակայքում է, տպեք «Pass»։", expectedOutput: "Pass", hint: 'Օգտագործեք if (score >= 65 && score <= 100) printf("Pass");', starterCode: '#include <stdio.h>\n\nint main() {\n    int score = 83;\n    return 0;\n}' },
+  { id: "task-21", level: "Հեշտ", title: "Առաջադրանք 21․ Ամբողջ քանորդ և մնացորդ", description: "a = 13, b = 4 դեպքում տպեք «quotient = 3, remainder = 1»։", expectedOutput: "quotient = 3, remainder = 1", hint: 'Օգտագործեք a / b և a % b օպերատորները։', starterCode: '#include <stdio.h>\n\nint main() {\n    int a = 13, b = 4;\n    return 0;\n}' },
+  { id: "task-22", level: "Հեշտ", title: "Առաջադրանք 22․ Կոտորակային բաժանում", description: "c = 13.0, d = 4.0 դեպքում տպեք «3.25» (%.2lf)։", expectedOutput: "3.25", hint: 'Օգտագործեք printf("%.2lf", c / d);', starterCode: '#include <stdio.h>\n\nint main() {\n    double c = 13.0, d = 4.0;\n    return 0;\n}' },
+  { id: "task-23", level: "Միջին", title: "Առաջադրանք 23․ Բարդ վերագրում (+=, -=)", description: "a = 13, b = 4 դեպքում կատարեք a += b; ապա a -= 10; և տպեք «a = 7»։", expectedOutput: "a = 7", hint: 'a += b; a -= 10; printf("a = %d", a);', starterCode: '#include <stdio.h>\n\nint main() {\n    int a = 13, b = 4;\n    return 0;\n}' },
+  { id: "task-24", level: "Միջին", title: "Առաջադրանք 24․ Օպերատորների առաջնահերթություն", description: "Հաշվեք a = 10 - 4 * 2; և տպեք «2»։", expectedOutput: "2", hint: 'Բազմապատկումը կատարվում է հանումից առաջ՝ 10 - (4 * 2) = 2։', starterCode: '#include <stdio.h>\n\nint main() {\n    int a = 10 - 4 * 2;\n    return 0;\n}' },
+  { id: "task-25", level: "Բարդ", title: "Առաջադրանք 25․ *= և %=", description: "a = 13 դեպքում կատարեք a *= 2; ապա a %= 5; և տպեք «a = 1»։", expectedOutput: "a = 1", hint: '13 * 2 = 26, 26 % 5 = 1։', starterCode: '#include <stdio.h>\n\nint main() {\n    int a = 13;\n    return 0;\n}' },
+  { id: "task-26", level: "Հեշտ", title: "Առաջադրանք 26․ Ոչ բացահայտ փոխակերպում", description: "double x = 5; տպեք «5.000000»։", expectedOutput: "5.000000", hint: 'Օգտագործեք printf("%lf", x);', starterCode: '#include <stdio.h>\n\nint main() {\n    double x = 5;\n    return 0;\n}' },
+  { id: "task-27", level: "Միջին", title: "Առաջադրանք 27․ Բացահայտ բաժանում ((double))", description: "a = 48, b = 7 դեպքում հաշվեք result = (double) a / b; և տպեք «6.857143»։", expectedOutput: "6.857143", hint: 'Օգտագործեք result = (double) a / b; և printf("%lf", result);', starterCode: '#include <stdio.h>\n\nint main() {\n    int a = 48, b = 7;\n    double result;\n    return 0;\n}' }
 ];
 
 function safeLoadJson(key) {
@@ -1784,7 +1728,9 @@ function executeCBlock(lines, startIdx, endIdx, env, outputs) {
           if (type === "char" && /^'(.*)'$/.test(rhs)) {
             env.vars[name] = rhs.slice(1, -1).charCodeAt(0) || 0;
           } else {
-            env.vars[name] = Number(evalArithmeticExpr(rhs, env)) || 0;
+            const val = Number(evalArithmeticExpr(rhs, env)) || 0;
+            const isInt = type === "int" || type === "long int";
+            env.vars[name] = isInt ? Math.trunc(val) : val;
           }
           env.types[name] = type;
         }
