@@ -455,18 +455,119 @@ int main() {
               <p class="step-text">Ծրագրում օգտագործել ենք <code>temp</code> փոփոխականը՝ <code>a</code>-ի արժեքը ժամանակավոր պահելու համար՝ <code>temp = a;</code>։</p>
               <p class="step-text">Այնուհետև <code>b</code>-ի արժեքը վերագրվում է <code>a</code>-ին՝ <code>a = b;</code>։</p>
               <p class="step-text">Վերջապես <code>temp</code>-ը (որը պահում է <code>a</code>-ի սկզբնական արժեքը) վերագրվում է <code>b</code>-ին՝ <code>b = temp;</code>։</p>
-              <p class="step-text">Հաջորդիվ կսկսենք նոր գլուխ՝ որոշումների կայացման (decision making) և ցիկլերի (loops) մասին։ Այս երկու հասկացությունները սովորելուց հետո կկարողանանք ստեղծել բազմաթիվ հետաքրքիր ծրագրեր։</p>
+              <p class="step-text">Հաջորդիվ կսկսենք նոր գլուխ՝ որոշումների կայացման (decision making) և ցիկլերի (loops) մասին։ Այս երկու հասկացությունները սովորելուց հետո կկարողանք ստեղծել բազմաթիվ հետաքրքիր ծրագրեր։</p>
             `
           }
         ]
       },
       {
         title: "Անցնել թեստը",
-        type: "quiz",
-        question: "Ո՞ր ֆունկցիայից է սկսվում C ծրագրի կատարումը։",
-        options: ["start()", "main()", "program()"],
-        answerIndex: 1,
-        explanation: "Ճիշտ է։ C լեզվում կատարումը միշտ սկսվում է main() ֆունկցիայից։"
+        type: "quiz_pack",
+        questions: [
+          {
+            question: "Which one in this code is a literal?",
+            code: "int age = 25;",
+            options: ["A. age", "B. int", "C. 25", "D. age = 25;"],
+            answerIndex: 2,
+            correctExplanation: "25-ը լիտերալ է, որը ներկայացնում է ֆիքսված արժեքը։",
+            optionExplanations: {
+              0: "age-ը փոփոխականի անունն է, որը պահում է 25 տվյալը։",
+              1: "int-ը տվյալների տիպ է։ Այն ցույց է տալիս, որ age-ը կարող է պահել միայն ամբողջ թվային տվյալներ (օրինակ՝ double, string և այլն)։",
+              3: "Օգտագործում ենք age = 25; շարահյուսությունը՝ փոփոխականին արժեք վերագրելու համար։ Օրինակ՝ name = \"Programiz\"։"
+            }
+          },
+          {
+            question: "We include the stdio.h header file to use:",
+            code: "",
+            options: ["A. main()", "B. printf()", "C. return 0", "D. All of above"],
+            answerIndex: 1,
+            correctExplanation: "Այս գրադարանային ֆայլը տրամադրում է printf() ֆունկցիան։ Այն օգտագործվում է չակերտների մեջ գտնվող տողը տպելու համար։",
+            optionExplanations: {
+              0: "Բոլոր վավեր C ծրագրերը պետք է ունենան main() ֆունկցիան։ Դա օգտագործելու համար stdio.h գրադարանային ֆայլը պարտադիր չէ։",
+              2: "return 0 հրահանգը ավարտում է C ծրագիրը։",
+              3: "Մենք ներառում ենք stdio.h գրադարանային ֆայլը՝ printf() ֆունկցիան օգտագործելու համար։"
+            }
+          },
+          {
+            question: "What is the correct way to take an int input from the user?",
+            code: "",
+            options: [
+              'A. scanf("%d", &var);',
+              'B. printf("%d", var);',
+              "C. var = 25;",
+              'D. printf("Enter the value");'
+            ],
+            answerIndex: 0,
+            correctExplanation: "scanf() ֆունկցիան վերցնում է մուտքը օգտատիրոջից և պահում փոփոխականում։ Որպեսզի scanf()-ը ճիշտ աշխատի, փոփոխականի անունից առաջ պետք է օգտագործել &։",
+            optionExplanations: {
+              1: "printf() ֆունկցիան տպում է var անունով փոփոխականում առկա արժեքը։",
+              2: "var = 25; հրահանգը 25 արժեքը վերագրում է var փոփոխականին։",
+              3: "printf() ֆունկցիան տպում է չակերտների ներսում գտնվող տողը։"
+            }
+          },
+          {
+            question: "The format specifier used for double variables is:",
+            code: "",
+            options: ["A. %f", "B. %d", "C. %c", "D. %lf"],
+            answerIndex: 3,
+            correctExplanation: "%lf ֆորմատավորիչն օգտագործվում է double տիպի փոփոխականների մուտքագրման և ելքագրման համար։",
+            optionExplanations: {
+              0: "%f-ը հիմնականում օգտագործվում է float տիպի համար։",
+              1: "%d-ն օգտագործվում է ամբողջ թվերի (int) համար։",
+              2: "%c-ն օգտագործվում է սիմվոլների (char) համար։"
+            }
+          },
+          {
+            question: "What is the correct output of this code?",
+            code: `#include <stdio.h>
+int main() {
+    int x = 10;
+    printf("%d ", x);
+    x = x + 9;
+    printf(" %d", x);
+    return 0;
+}`,
+            options: ["A. 10  10", "B. 10  9", "C. 10  19", "D. 19  19"],
+            answerIndex: 2,
+            correctExplanation: "Սկզբում տպվում է x-ի արժեքը (10), ապա x = x + 9 արտահայտությամբ դառնում է 19 և տպվում է 19։",
+            optionExplanations: {
+              0: "x-ի արժեքը փոխվում է x = x + 9 հրահանգով, ուստի երկրորդ արժեքը 10 չէ։",
+              1: "9-ը միայն հավելվում է x-ին, այլ ոչ թե դառնում վերջնական արժեքը։",
+              3: "Առաջին printf()-ը տպում է 10՝ մինչև գումարումը։"
+            }
+          },
+          {
+            question: "What is the data type of the variable x?",
+            code: `int x = 5;
+float a = x;`,
+            options: ["A. float", "B. void", "C. int", "D. Both 1 and 2"],
+            answerIndex: 2,
+            correctExplanation: "x փոփոխականը հայտարարված է որպես int, իսկ a-ն՝ float (x-ի արժեքը ոչ բացահայտ փոխակերպվում է float-ի)։",
+            optionExplanations: {
+              0: "float տիպի է a փոփոխականը, ոչ թե x-ը։",
+              1: "void-ը դատարկ տիպ է, այստեղ կիրառված չէ։",
+              3: "x-ն ունի միայն մեկ տիպ՝ int։"
+            }
+          },
+          {
+            question: "What is the output of this code?",
+            code: `#include <stdio.h>
+int main() {
+    int a = 5, b = 3, result;
+    result = (a * 2) - (b * 3);
+    printf("%d", result);
+    return 0;
+}`,
+            options: ["A. 1", "B. 9", "C. 10", "D. None of the above"],
+            answerIndex: 0,
+            correctExplanation: "(5 * 2) - (3 * 3) = 10 - 9 = 1։",
+            optionExplanations: {
+              1: "9-ը միայն (b * 3) արտահայտության արժեքն է։",
+              2: "10-ը միայն (a * 2) արտահայտության արժեքն է։",
+              3: "Ճիշտ հաշվարկված արժեքը առկա է տարբերակներում (1)։"
+            }
+          }
+        ]
       }
     ]
   },
@@ -595,6 +696,8 @@ let activeChapterId = 1;
 let expandedLessonIdx = 0;
 let currentView = "chapters";
 let activeStepIdx = 0;
+let activeQuizIndex = 0;
+let quizSelections = {};
 let activeTaskIndex = 0;
 let practiceStatus = null;
 let playgroundCode = C_PRESETS.basics;
@@ -798,7 +901,7 @@ function renderPlayground() {
   if (!container) return;
 
   container.innerHTML = `
-    <div class="section-sub">C լեզվի խմբագրիչ (v8)</div>
+    <div class="section-sub">C լեզվի խմբագրիչ (v10)</div>
     <h1 class="section-title">C կոդի փորձադաշտ</h1>
     <div class="preset-row" id="c-presets">
       <button class="preset-btn" type="button" data-preset="basics">Հիմունքներ</button>
@@ -918,7 +1021,7 @@ function renderLessons() {
     <div class="section-sub">Գլուխ ${ch.id}․</div><h1 class="section-title">${ch.title}</h1>
     <div class="timeline-card">${ch.lessons.map((lesson, i) => {
       const key = `${ch.id}-${i}`; const isDone = !!completed[key]; const isExpanded = i === expandedLessonIdx;
-      return `<div class="lesson-item" data-lesson-idx="${i}"><div class="check-circle ${isDone ? "done" : ""}" data-toggle-key="${key}">${isDone ? "✓" : ""}</div><div class="lesson-body"><div class="lesson-name">${lesson.title}</div>${isExpanded ? `<button class="lesson-cta" type="button" data-open-lesson="${i}">${lesson.type === "quiz" ? "Սկսել թեստը" : "Բացել դասը"}</button>` : ""}</div></div>`;
+      return `<div class="lesson-item" data-lesson-idx="${i}"><div class="check-circle ${isDone ? "done" : ""}" data-toggle-key="${key}">${isDone ? "✓" : ""}</div><div class="lesson-body"><div class="lesson-name">${lesson.title}</div>${isExpanded ? `<button class="lesson-cta" type="button" data-open-lesson="${i}">${lesson.type === "quiz_pack" ? "Սկսել թեստը" : "Բացել դասը"}</button>` : ""}</div></div>`;
     }).join("")}</div>
   `;
   document.getElementById("back-to-chapters-btn")?.addEventListener("click", renderChapters);
@@ -926,8 +1029,97 @@ function renderLessons() {
   container.querySelectorAll("[data-toggle-key]").forEach(circle => circle.addEventListener("click", e => {
     e.stopPropagation(); completed[circle.dataset.toggleKey] = !completed[circle.dataset.toggleKey]; safeSaveJson("c_learn_done", completed); renderLessons();
   }));
-  container.querySelectorAll("[data-open-lesson]").forEach(btn => btn.addEventListener("click", e => { e.stopPropagation(); openLessonReader(ch.id, Number(btn.dataset.openLesson), 0); }));
+  container.querySelectorAll("[data-open-lesson]").forEach(btn => btn.addEventListener("click", e => { e.stopPropagation(); activeQuizIndex = 0; openLessonReader(ch.id, Number(btn.dataset.openLesson), 0); }));
   updateTotalProgress();
+}
+
+function renderQuizPack(ch, lessonIdx, lesson) {
+  const container = document.getElementById("view-container");
+  if (!container) return;
+  const qIdx = Math.max(0, Math.min(activeQuizIndex, lesson.questions.length - 1));
+  activeQuizIndex = qIdx;
+  const q = lesson.questions[qIdx];
+  const selected = quizSelections[qIdx];
+  const hasAnswered = typeof selected === "number";
+  const isCorrect = hasAnswered && selected === q.answerIndex;
+  const solvedCount = lesson.questions.filter((item, i) => quizSelections[i] === item.answerIndex).length;
+
+  let feedbackHtml = "";
+  if (hasAnswered) {
+    if (isCorrect) {
+      feedbackHtml = `<div class="feedback-box"><strong>Ճիշտ է․</strong> ${escapeHtml(q.correctExplanation)}</div>`;
+    } else {
+      const optExp = q.optionExplanations?.[selected] || "Տարբերակը սխալ է։";
+      feedbackHtml = `<div class="feedback-box error"><strong>Սխալ պատասխան․</strong> ${escapeHtml(optExp)}</div>`;
+    }
+  }
+
+  container.innerHTML = `
+    <div class="top-bar-actions">
+      <button class="back-btn" type="button" id="quiz-back-btn">← Գլուխ ${ch.id}</button>
+      <span class="section-sub">Հարց ${qIdx + 1} / ${lesson.questions.length} • Ճիշտ՝ ${solvedCount}</span>
+    </div>
+    <h1 class="section-title">${lesson.title}</h1>
+    <div class="quiz-stepper">
+      ${lesson.questions.map((item, i) => {
+        const isSolved = quizSelections[i] === item.answerIndex;
+        return `<button class="quiz-pill ${i === qIdx ? "active" : ""} ${isSolved ? "solved" : ""}" type="button" data-q-pill="${i}">${i + 1}</button>`;
+      }).join("")}
+    </div>
+    <div class="lesson-card">
+      <p class="lesson-text"><strong>${escapeHtml(q.question)}</strong></p>
+      ${q.code ? `<div class="code-box">${escapeHtml(q.code)}</div>` : ""}
+      ${q.options.map((opt, idx) => {
+        let cls = "quiz-option";
+        if (hasAnswered) {
+          if (idx === q.answerIndex) cls += " correct";
+          else if (idx === selected) cls += " wrong";
+        }
+        return `<button class="${cls}" type="button" data-opt-idx="${idx}">${escapeHtml(opt)}</button>`;
+      }).join("")}
+      ${feedbackHtml}
+      <div class="task-actions">
+        ${hasAnswered && !isCorrect ? `<button class="secondary-btn" type="button" id="quiz-retry-btn">Կրկին փորձել</button>` : ""}
+        ${qIdx > 0 ? `<button class="secondary-btn" type="button" id="quiz-prev-btn">← Նախորդը</button>` : ""}
+        ${qIdx + 1 < lesson.questions.length ? `<button class="primary-btn" type="button" id="quiz-next-btn">Հաջորդ հարցը →</button>` : `<button class="primary-btn" type="button" id="quiz-finish-btn">Ավարտել թեստը</button>`}
+      </div>
+    </div>
+  `;
+
+  document.getElementById("quiz-back-btn")?.addEventListener("click", renderLessons);
+  container.querySelectorAll("[data-q-pill]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeQuizIndex = Number(btn.dataset.qPill);
+      renderQuizPack(ch, lessonIdx, lesson);
+    });
+  });
+  container.querySelectorAll(".quiz-option").forEach(btn => {
+    btn.addEventListener("click", () => {
+      quizSelections[qIdx] = Number(btn.dataset.optIdx);
+      const allCorrect = lesson.questions.every((item, i) => quizSelections[i] === item.answerIndex);
+      if (allCorrect) {
+        completed[`${ch.id}-${lessonIdx}`] = true;
+        safeSaveJson("c_learn_done", completed);
+        updateTotalProgress();
+      }
+      renderQuizPack(ch, lessonIdx, lesson);
+    });
+  });
+  document.getElementById("quiz-retry-btn")?.addEventListener("click", () => {
+    delete quizSelections[qIdx];
+    renderQuizPack(ch, lessonIdx, lesson);
+  });
+  document.getElementById("quiz-prev-btn")?.addEventListener("click", () => {
+    activeQuizIndex = Math.max(0, qIdx - 1);
+    renderQuizPack(ch, lessonIdx, lesson);
+  });
+  document.getElementById("quiz-next-btn")?.addEventListener("click", () => {
+    activeQuizIndex = Math.min(lesson.questions.length - 1, qIdx + 1);
+    renderQuizPack(ch, lessonIdx, lesson);
+  });
+  document.getElementById("quiz-finish-btn")?.addEventListener("click", () => {
+    renderLessons();
+  });
 }
 
 function openLessonReader(chapterId, lessonIdx, stepIdx = 0) {
@@ -951,15 +1143,8 @@ function openLessonReader(chapterId, lessonIdx, stepIdx = 0) {
     return;
   }
   setChromeMode(false);
-  if (lesson.type === "quiz") {
-    container.innerHTML = `<div class="top-bar-actions"><button class="back-btn" type="button" id="quiz-back-btn">← Գլուխ ${ch.id}</button></div><h1 class="section-title">${lesson.title}</h1><div class="lesson-card"><p class="lesson-text">${lesson.question}</p>${lesson.options.map((opt, idx) => `<button class="quiz-option" type="button" data-opt-idx="${idx}">${opt}</button>`).join("")}<div id="quiz-feedback"></div></div>`;
-    document.getElementById("quiz-back-btn")?.addEventListener("click", renderLessons);
-    container.querySelectorAll(".quiz-option").forEach(btn => btn.addEventListener("click", () => {
-      const idx = Number(btn.dataset.optIdx); const feedback = document.getElementById("quiz-feedback");
-      container.querySelectorAll(".quiz-option").forEach((b, i) => { b.classList.remove("correct", "wrong"); if (i === lesson.answerIndex) b.classList.add("correct"); else if (i === idx) b.classList.add("wrong"); });
-      if (idx === lesson.answerIndex) { completed[`${chapterId}-${lessonIdx}`] = true; safeSaveJson("c_learn_done", completed); updateTotalProgress(); if (feedback) feedback.innerHTML = `<div class="feedback-box">${lesson.explanation}</div>`; }
-      else if (feedback) feedback.innerHTML = `<div class="feedback-box">Տարբերակը սխալ է։</div>`;
-    }));
+  if (lesson.type === "quiz_pack") {
+    renderQuizPack(ch, lessonIdx, lesson);
     return;
   }
   container.innerHTML = `<div class="top-bar-actions"><button class="back-btn" type="button" id="lesson-back-btn">← Գլուխ ${ch.id}</button><button class="secondary-btn" type="button" id="open-in-editor-btn">Փորձել խմբագրիչում</button></div><h1 class="section-title">${lesson.title}</h1><div class="lesson-card"><p class="lesson-text">${lesson.body}</p><div class="code-box">${escapeHtml(lesson.code)}</div><button class="primary-btn" type="button" id="mark-done-btn">Նշել որպես ավարտված</button></div>`;
